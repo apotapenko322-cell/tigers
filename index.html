@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ТВ — топ</title>
+  <title>ТВ — топ (A1:A8)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -181,13 +181,13 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: clamp(0.65rem, 2vw, 1.1rem);
+      gap: clamp(0.45rem, 1.4vw, 0.85rem);
     }
 
     .rank-list li {
       display: flex;
       align-items: center;
-      min-height: clamp(4.25rem, 12vw, 6.25rem);
+      min-height: clamp(3.75rem, 10vw, 5.5rem);
       padding: 0.85rem 1.35rem 0.85rem 1.15rem;
       font-size: clamp(1.45rem, 4.8vw, 2.85rem);
       font-weight: 800;
@@ -215,6 +215,16 @@
     .rank-list li:nth-child(3) { border-left-color: #c17f59; animation-delay: 0.7s; }
     .rank-list li:nth-child(4) { border-left-color: #7d8aa6; animation-delay: 1.05s; }
     .rank-list li:nth-child(5) { border-left-color: #7c7eb8; animation-delay: 1.4s; }
+    .rank-list li:nth-child(6) { border-left-color: #6b9b9e; animation-delay: 1.65s; }
+    .rank-list li:nth-child(7) { border-left-color: #b89a6a; animation-delay: 1.9s; }
+
+    /* Итого / сумма — по центру строки; топ-5 остаётся слева */
+    .rank-list li:nth-child(6),
+    .rank-list li:nth-child(7) {
+      justify-content: center;
+      text-align: center;
+      padding-left: 1.35rem;
+    }
 
     .rank-list li.empty {
       opacity: 0.5;
@@ -261,7 +271,10 @@
   </div>
 
   <script>
-    var WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyKtmqC5sL0WzwpsfDP4RQDxuFoB0CbxZywJ8Rr3vCP4wEKMiXleiSVQzu1ZxzrnSVqvg/exec';
+    /** Сколько строк с листа TV: A1 — заголовок в шапке, A2… — список */
+    var TV_ROW_COUNT = 8;
+
+    var WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw1kRd3yl03Fq8W3KIdPdV6MvkEsuXDKTJc3LPRMOYVTCKTrh6GeEPHHb_1BVSA9nOmgg/exec';
     var POLL_MS = 60000;
 
     window.addEventListener('error', function (ev) {
@@ -278,7 +291,7 @@
 
       var rows = [];
       if (Array.isArray(block)) {
-        for (var i = 0; i < 6; i++) {
+        for (var i = 0; i < TV_ROW_COUNT; i++) {
           var row = block[i];
           var cell = Array.isArray(row) ? row[0] : row;
           rows.push(cell == null ? '' : String(cell));
@@ -289,7 +302,7 @@
       heroEl.textContent = title || '—';
       heroEl.className = 'hero-title' + (title ? '' : ' empty');
 
-      for (var j = 1; j < 6; j++) {
+      for (var j = 1; j < TV_ROW_COUNT; j++) {
         var t = rows[j] || '';
         var li = document.createElement('li');
         li.textContent = t || '—';
