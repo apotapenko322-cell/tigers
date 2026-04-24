@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ТВ — топ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* Спокойная «вечерняя студия»: сине‑лавандовый фон, тёплый персик и прохладная дымка */
+    :root {
+      --text: #f7f4ff;
+      --text-soft: rgba(247, 244, 255, 0.72);
+      --shadow: rgba(62, 52, 88, 0.35);
+      --line-gold: #e8c4a0;
+      --line-gold-soft: rgba(232, 196, 160, 0.85);
+    }
+
+    @keyframes bgDrift {
+      0% { background-position: 0% 40%, 100% 55%, 20% 85%, 0 0; }
+      100% { background-position: 100% 48%, 0% 42%, 80% 70%, 0 0; }
+    }
+
+    @keyframes ambientGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1) translate(0, 0); }
+      50% { opacity: 0.72; transform: scale(1.06) translate(1.5%, -1%); }
+    }
+
+    @keyframes heroCardPulse {
+      0%, 100% {
+        box-shadow:
+          0 8px 32px var(--shadow),
+          inset 0 1px 0 rgba(255, 255, 255, 0.45),
+          0 0 0 0 rgba(232, 196, 160, 0);
+      }
+      50% {
+        box-shadow:
+          0 14px 40px rgba(62, 52, 88, 0.28),
+          inset 0 1px 0 rgba(255, 255, 255, 0.55),
+          0 0 40px rgba(232, 196, 160, 0.2);
+      }
+    }
+
+    @keyframes heroTitleGlow {
+      0%, 100% {
+        text-shadow:
+          0 0 24px rgba(186, 200, 255, 0.35),
+          0 0 48px rgba(232, 196, 160, 0.25),
+          0 2px 0 rgba(90, 74, 120, 0.2),
+          0 6px 20px rgba(62, 52, 88, 0.25);
+      }
+      50% {
+        text-shadow:
+          0 0 36px rgba(186, 200, 255, 0.5),
+          0 0 64px rgba(232, 196, 160, 0.35),
+          0 2px 0 rgba(90, 74, 120, 0.2),
+          0 6px 20px rgba(62, 52, 88, 0.28);
+      }
+    }
+
+    @keyframes lineShimmer {
+      0% { opacity: 0.65; transform: scaleX(0.94); }
+      50% { opacity: 1; transform: scaleX(1); }
+      100% { opacity: 0.65; transform: scaleX(0.94); }
+    }
+
+    @keyframes rankRowAlive {
+      0%, 100% {
+        box-shadow: 0 6px 22px rgba(62, 52, 88, 0.18);
+        border-color: rgba(255, 255, 255, 0.32);
+      }
+      50% {
+        box-shadow:
+          0 10px 28px rgba(62, 52, 88, 0.22),
+          0 0 20px rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 0.42);
+      }
+    }
+
+    body {
+      font-family: 'Outfit', system-ui, sans-serif;
+      min-height: 100vh;
+      color: var(--text);
+      padding: clamp(1rem, 3.5vmin, 2rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse 100% 85% at 80% 15%, rgba(186, 210, 255, 0.35), transparent 52%),
+        radial-gradient(ellipse 90% 70% at 10% 90%, rgba(245, 214, 196, 0.4), transparent 48%),
+        radial-gradient(ellipse 70% 55% at 50% 100%, rgba(167, 183, 232, 0.28), transparent 50%),
+        linear-gradient(152deg, #5a6a8f 0%, #6b5f82 38%, #4f6085 100%);
+      background-size: 125% 125%, 125% 125%, 120% 120%, 100% 100%;
+      background-position: 0% 40%, 100% 60%, 50% 100%, 0 0;
+      animation: bgDrift 28s ease-in-out infinite alternate;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: -20%;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 65% 55% at 45% 40%, rgba(255, 236, 220, 0.22), transparent 62%),
+        radial-gradient(ellipse 50% 45% at 70% 65%, rgba(200, 210, 255, 0.18), transparent 58%);
+      animation: ambientGlow 11s ease-in-out infinite;
+    }
+
+    #wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: min(1200px, 96vw);
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: clamp(1.5rem, 4.5vw, 2.75rem);
+      padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.25rem, 3.5vw, 2.25rem);
+      border-radius: 24px;
+      background: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(255, 252, 248, 0.14) 45%,
+        rgba(235, 238, 255, 0.2) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      animation: heroCardPulse 7s ease-in-out infinite;
+    }
+
+    .hero-deco {
+      font-size: clamp(0.8rem, 2.2vw, 1rem);
+      font-weight: 800;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: #8b6f4e;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 9vw, 5rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: #2f2a45;
+      animation: heroTitleGlow 5.5s ease-in-out infinite;
+    }
+
+    .hero-title.empty {
+      color: rgba(47, 42, 69, 0.35);
+      text-shadow: none;
+      animation: none;
+    }
+
+    .hero-line {
+      width: min(280px, 55%);
+      height: 5px;
+      margin: 1.25rem auto 0;
+      border-radius: 3px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(232, 196, 160, 0.25),
+        var(--line-gold-soft),
+        rgba(232, 196, 160, 0.25),
+        transparent
+      );
+      transform-origin: center;
+      animation: lineShimmer 4s ease-in-out infinite;
+    }
+
+    .rank-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(0.65rem, 2vw, 1.1rem);
+    }
+
+    .rank-list li {
+      display: flex;
+      align-items: center;
+      min-height: clamp(4.25rem, 12vw, 6.25rem);
+      padding: 0.85rem 1.35rem 0.85rem 1.15rem;
+      font-size: clamp(1.45rem, 4.8vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: 0.01em;
+      border-radius: 18px;
+      color: #2a263c;
+      background: linear-gradient(
+        105deg,
+        rgba(255, 255, 255, 0.38) 0%,
+        rgba(248, 246, 255, 0.22) 100%
+      );
+      border: 2px solid rgba(255, 255, 255, 0.38);
+      border-left-width: 8px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      animation: rankRowAlive 6.5s ease-in-out infinite;
+    }
+
+    /* Приглушённые акценты: медь, жемчуг, терракота, дымка, лаванда */
+    .rank-list li:nth-child(1) { border-left-color: #c9a227; animation-delay: 0s; }
+    .rank-list li:nth-child(2) { border-left-color: #9ca6b8; animation-delay: 0.35s; }
+    .rank-list li:nth-child(3) { border-left-color: #c17f59; animation-delay: 0.7s; }
+    .rank-list li:nth-child(4) { border-left-color: #7d8aa6; animation-delay: 1.05s; }
+    .rank-list li:nth-child(5) { border-left-color: #7c7eb8; animation-delay: 1.4s; }
+
+    .rank-list li.empty {
+      opacity: 0.5;
+      color: rgba(42, 38, 60, 0.45);
+      border-left-color: rgba(124, 126, 184, 0.35);
+      font-weight: 700;
+      animation: none;
+    }
+
+    #err {
+      color: #b54a4a;
+      font-size: clamp(1rem, 2.8vw, 1.35rem);
+      font-weight: 700;
+      margin-top: 1.25rem;
+      text-align: center;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body,
+      body::before,
+      .hero,
+      .hero-title,
+      .hero-line,
+      .rank-list li {
+        animation: none !important;
+      }
+      body {
+        background-size: auto;
+        background-position: initial;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="wrap">
+    <header class="hero" aria-label="Заголовок">
+      <div class="hero-deco">Рейтинг</div>
+      <h1 class="hero-title empty" id="heroTitle">—</h1>
+      <div class="hero-line" aria-hidden="true"></div>
+    </header>
+    <ol class="rank-list" id="list"></ol>
+    <p id="err"></p>
+  </div>
+
+  <script>
+    var WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyKtmqC5sL0WzwpsfDP4RQDxuFoB0CbxZywJ8Rr3vCP4wEKMiXleiSVQzu1ZxzrnSVqvg/exec';
+    var POLL_MS = 60000;
+
+    window.addEventListener('error', function (ev) {
+      if (!ev || !ev.target || ev.target.tagName !== 'SCRIPT' || !ev.target.src) return;
+      if (ev.target.src.indexOf('script.google.com') === -1) return;
+      fail('Сервер вернул не JSONP. Вставьте код из tv/webapp-doget.gs (см. gas-doget-jsonp.txt).');
+    }, true);
+
+    function renderFromBlock(block) {
+      var listEl = document.getElementById('list');
+      var heroEl = document.getElementById('heroTitle');
+      listEl.innerHTML = '';
+      document.getElementById('err').textContent = '';
+
+      var rows = [];
+      if (Array.isArray(block)) {
+        for (var i = 0; i < 6; i++) {
+          var row = block[i];
+          var cell = Array.isArray(row) ? row[0] : row;
+          rows.push(cell == null ? '' : String(cell));
+        }
+      }
+
+      var title = rows[0] || '';
+      heroEl.textContent = title || '—';
+      heroEl.className = 'hero-title' + (title ? '' : ' empty');
+
+      for (var j = 1; j < 6; j++) {
+        var t = rows[j] || '';
+        var li = document.createElement('li');
+        li.textContent = t || '—';
+        if (!t) li.className = 'empty';
+        listEl.appendChild(li);
+      }
+    }
+
+    function fail(msg) {
+      document.getElementById('err').textContent = msg || 'Ошибка загрузки';
+    }
+
+    var jsonpSeq = 0;
+    function loadJsonp() {
+      if (!WEB_APP_URL || WEB_APP_URL.indexOf('ВАШ') !== -1 || WEB_APP_URL.indexOf('/exec') === -1) {
+        fail('В index.html укажите реальный WEB_APP_URL (…/macros/s/…/exec).');
+        return;
+      }
+
+      var cbName = '__tvJsonp_' + Date.now() + '_' + (jsonpSeq++);
+      var url = WEB_APP_URL
+        + (WEB_APP_URL.indexOf('?') >= 0 ? '&' : '?')
+        + 'bg=1&callback=' + encodeURIComponent(cbName);
+
+      window[cbName] = function (data) {
+        try {
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+          renderFromBlock(data);
+        } catch (e) {
+          fail(e && e.message ? e.message : String(e));
+        }
+      };
+
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = url;
+      script.onerror = function () {
+        fail('Не удалось загрузить скрипт. Проверьте URL и развёртывание. Ссылка: ' + url);
+        if (window[cbName]) delete window[cbName];
+      };
+      document.body.appendChild(script);
+    }
+
+    loadJsonp();
+    setInterval(loadJsonp, POLL_MS);
+  </script>
+</body>
+</html>
